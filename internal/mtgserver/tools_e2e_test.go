@@ -69,6 +69,12 @@ func toolE2ECases() map[string]toolE2ECase {
 		// Letters, not a page name: checks the WUBRG mapping against the live pages.
 		"get_edhrec_combos":    {map[string]any{argColors: "uw", argLimit: 3.0}, []string{"Popular Combos"}},
 		"get_edhrec_set_cards": {map[string]any{paramSet: "blb", argLimit: 3.0}, []string{"EDHREC Set Overview"}},
+		// Mono-colour slugs differ between sections (top/white vs commanders/mono-white): one live call each.
+		"get_edhrec_top_cards": {map[string]any{paramColor: "w", argLimit: 3.0}, []string{"(white)"}},
+		"get_edhrec_top_commanders": {
+			map[string]any{paramColor: "w", argLimit: 3.0},
+			[]string{"(mono-white)"},
+		},
 	}
 }
 

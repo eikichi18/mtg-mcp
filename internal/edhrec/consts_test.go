@@ -13,4 +13,7 @@ const (
 	testSolRing           = "Sol Ring"
 	testThemeInfect       = "infect"
 	testTopCardsHeader    = "Top Cards"
+	testWhite             = "white"
+	testMonoWhite         = "mono-white"
+	testFiveColor         = "five-color"
 )

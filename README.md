@@ -138,7 +138,7 @@ information, rulings, pricing, deck validation tools, and multi-platform deck im
 
 3. **get_glossary_term** - Get a Comprehensive Rules glossary definition by term.
 
-#### EDHREC Meta Data (3 tools)
+#### EDHREC Meta Data (5 tools)
 
 1. **get_edhrec_recommendations** – Get EDHREC recommendations for a commander
     - High-synergy cards with synergy scores
@@ -161,6 +161,15 @@ information, rulings, pricing, deck validation tools, and multi-platform deck im
     - New commanders the set introduced, with their deck counts
     - The set's cards with the share of eligible decks playing them
     - Takes the short lowercase set code (`blb`, `c21`); full set names are not accepted
+
+4. **get_edhrec_top_cards** – Format-wide Commander rankings from EDHREC
+    - Saltiest cards, Game Changers, most played cards of the past week/month/two years
+    - Top cards by card type (creatures, equipment, utility lands, …)
+    - Top cards of exactly one colour identity (letters such as `wu`, names such as `azorius`, or `multicolor`)
+
+5. **get_edhrec_top_commanders** – Most played commanders on EDHREC
+    - Over the past week, month or two years
+    - Among the commanders of one colour identity (letters such as `wu`, or names such as `azorius`)
 
 ### Resources (Data Sources)
 
@@ -374,6 +383,9 @@ Once connected to Claude Desktop, you can ask questions like:
 - "Show me popular combos in Dimir colors (ub)"
 - "What are high-synergy cards for Meren of Clan Nel Toth?"
 - "Get me the top 5-color combos for WUBRG"
+- "What are the saltiest cards in Commander?"
+- "Show me the most played Azorius cards on EDHREC"
+- "Which commanders are most played this month on EDHREC?"
 
 ## Architecture
 
@@ -446,6 +458,7 @@ mtg-mcp/
 │   │   ├── moxfield_handlers.go  # Moxfield tools
 │   │   ├── archidekt_handlers.go # Archidekt tools
 │   │   ├── edhrec_handlers.go    # EDHREC tools
+│   │   ├── edhrec_ranking_handlers.go # EDHREC top cards / top commanders tools
 │   │   └── rules_handlers.go     # Comprehensive Rules tools
 │   ├── moxfield/            # Moxfield API client, commander verification, deck formatting
 │   ├── archidekt/           # Archidekt API client, deck search, deck formatting
